@@ -21,7 +21,6 @@ from .snapshot import ingest_sweep, latest_saved_outcome_meta, save_outcome_meta
 from .store import connect
 
 LOG = ROOT / "data" / "scheduler.log"
-BRANCH = "claude/laughing-darwin-p2eel2"
 
 
 def log(msg: str):
@@ -113,7 +112,7 @@ def git_sync(message: str):
                        capture_output=True)
         for wait in (0, 2, 4, 8, 16):
             time.sleep(wait)
-            r = subprocess.run(["git", "push", "-q", "-u", "origin", BRANCH], cwd=cwd, capture_output=True)
+            r = subprocess.run(["git", "push", "-q", "-u", "origin", "HEAD"], cwd=cwd, capture_output=True)
             if r.returncode == 0:
                 log(f"git: pushed '{message}'")
                 return
