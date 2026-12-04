@@ -1,7 +1,7 @@
 """Hyperliquid public info API (documented, keyless, read-only).
 
 Rate limit: one call every MIN_SECONDS_BETWEEN_CALLS. On an error, back off
-and retry once; if that fails too, raise so the caller stops and reports.
+(at least RATE_LIMIT_BACKOFF_S after an HTTP 429) and retry once; if that fails too, raise so the caller stops and reports.
 """
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 
 import requests
 
-from .config import HL_INFO_URL, HTTP_TIMEOUT_S, MIN_SECONDS_BETWEEN_CALLS
+from .config import HL_INFO_URL, HTTP_TIMEOUT_S, MIN_SECONDS_BETWEEN_CALLS, RATE_LIMIT_BACKOFF_S
 
 
 class HLError(RuntimeError):
@@ -36,6 +36,7 @@ class HLClient:
     def post_raw(self, payload: dict) -> tuple[str, datetime, datetime]:
         """Return (raw body text, requested_at, received_at). Raises HLError."""
         last_err = None
+        backoff = 2 * self.min_interval_s
         for attempt in (1, 2):
             self._wait()
             requested = utcnow()
@@ -47,11 +48,14 @@ class HLClient:
                 if r.status_code == 200 and body.strip() not in ("", "null"):
                     return body, requested, utcnow()
                 last_err = f"HTTP {r.status_code}: {body[:120]!r}"
+                if r.status_code == 429:
+                    retry_after = r.headers.get("Retry-After", "")
+                    backoff = max(RATE_LIMIT_BACKOFF_S, float(retry_after) if retry_after.isdigit() else 0)
             except requests.RequestException as exc:
                 self._last = time.monotonic()
                 last_err = f"{type(exc).__name__}: {exc}"
             if attempt == 1:
-                time.sleep(2 * self.min_interval_s)  # back off, retry once
+                time.sleep(backoff)  # back off (longer after a 429), retry once
         raise HLError(f"{payload} failed twice: {last_err}")
 
     def outcome_meta(self):

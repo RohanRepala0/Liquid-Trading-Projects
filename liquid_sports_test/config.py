@@ -19,6 +19,7 @@ HL_INFO_URL = "https://api.hyperliquid.xyz/info"
 
 # Rule 7: at most one call every 2 seconds in loops; retry once, then stop.
 MIN_SECONDS_BETWEEN_CALLS = 2.0
+RATE_LIMIT_BACKOFF_S = 60.0       # wait after an HTTP 429 before the one retry
 HTTP_TIMEOUT_S = 20
 
 # Rule 5: never use FanDuel (or FanDuel Predicts) data, in any form.
