@@ -16,7 +16,8 @@ from datetime import datetime, timedelta, timezone
 from .config import CHECKPOINTS_H, INVENTORY_WINDOW_H, RAW_DIR, ROOT, SWEEP_EVERY_MIN
 from .hl_client import HLClient, utcnow
 from .inventory import MarketSide, games_in_window, nba_champion, nba_games, other_contests
-from .snapshot import ingest_sweep, save_outcome_meta, sweep
+from .hl_client import HLError
+from .snapshot import ingest_sweep, latest_saved_outcome_meta, save_outcome_meta, sweep
 from .store import connect
 
 LOG = ROOT / "data" / "scheduler.log"
@@ -144,8 +145,18 @@ def run(max_minutes: float = 115, push: bool = True) -> int:
     while True:
         now = utcnow()
         if u is None or now - meta_at > timedelta(hours=3):
-            meta, mpath = save_outcome_meta(client)
-            meta_at = now
+            try:
+                meta, mpath = save_outcome_meta(client)
+                meta_at = now
+            except HLError as exc:
+                # outcomeMeta is a heavy request; when it is rate-limited, keep going on the
+                # last saved copy (the 72 h game list rarely changes) and try again in 30 min.
+                saved = latest_saved_outcome_meta()
+                if saved is None:
+                    raise
+                meta, mpath = saved
+                meta_at = now - timedelta(hours=2, minutes=30)
+                log(f"outcomeMeta refresh failed ({exc}); using saved {mpath.name}, retry in 30 min")
             u = build_universe(meta, now)
             log(f"inventory: {len(u.games)} NBA games in {INVENTORY_WINDOW_H:.0f}h, "
                 f"{len(u.champion)} champion outcomes, comparator "

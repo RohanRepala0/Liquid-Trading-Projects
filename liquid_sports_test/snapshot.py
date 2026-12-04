@@ -34,6 +34,17 @@ def save_outcome_meta(client: HLClient) -> tuple[dict, Path]:
     return json.loads(body), path
 
 
+def latest_saved_outcome_meta() -> tuple[dict, Path] | None:
+    """The newest outcomeMeta already on disk, for when a live refresh is rate-limited."""
+    paths = sorted((RAW_DIR / "hl").glob("*_outcomeMeta.json*"))
+    if not paths:
+        return None
+    path = paths[-1]
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt") as f:
+        return json.loads(f.read()), path
+
+
 def sweep(client: HLClient, targets: list[tuple[MarketSide, str]], label: str) -> tuple[Path, list[str]]:
     """targets: (market side, outcome_id to fetch). Returns (raw path, errors)."""
     start = utcnow()
