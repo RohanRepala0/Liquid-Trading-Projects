@@ -3,3 +3,5 @@ duckdb>=1.0,<2
 requests>=2.31
 matplotlib>=3.8
 pytest>=8.0
+# Reused by edge_engine (SportsGameOdds client, devig, consensus); pinned to a main commit
+cold-start-usage-projection-modeling @ git+https://github.com/RohanRepala0/NBA_RFQ_2026_Models@3ee7b2167f36a383e29ecce0049c735b1aaeee5f

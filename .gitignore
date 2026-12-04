@@ -6,3 +6,6 @@ __pycache__/
 .venv/
 *.duckdb
 *.duckdb.wal
+
+# SportsGameOdds responses are licensed data: kept locally, not committed
+edge_engine/data/raw/sgo/
