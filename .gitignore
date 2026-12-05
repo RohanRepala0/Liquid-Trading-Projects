@@ -9,3 +9,6 @@ __pycache__/
 
 # SportsGameOdds responses are licensed data: kept locally, not committed
 edge_engine/data/raw/sgo/
+
+# Dashboard exports (the paper ledger is private; this repository is public)
+dashboard/out/

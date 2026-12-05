@@ -9,6 +9,11 @@ Research on Liquid's sports prediction markets (HIP-4 on Hyperliquid), run from 
 
 The engine's third companion handoff (odds feed, consensus, usage model) lives with that code in [NBA_RFQ_2026_Models](https://github.com/RohanRepala0/NBA_RFQ_2026_Models/blob/main/HANDOFF.md).
 
+| Also here | What it is |
+|---|---|
+| [`research/`](research/) | [Review of WalrusQuant/sports-modeling-course](research/sports_modeling_course_review.md) and the script that reproduces its numbers against DraftKings' close |
+| [`tools/export_dashboard_data.py`](tools/export_dashboard_data.py) | Exports the dashboard's datasets (Liquid vs consensus, depth, edge cards, paper tickets, course results) to `dashboard/out/`, which is gitignored so the paper ledger stays out of this public repo |
+
 ## Sports-leader MCP (installed for sessions in this repo)
 
 [`WalrusQuant/sports-leader-mcp`](https://github.com/WalrusQuant/sports-leader-mcp) (MIT) is a keyless MCP server: ESPN schedules, injuries, lineups, rosters and player logs, Kalshi and Polymarket prices, and a historical Parquet export. `.mcp.json` starts it through `tools/sports-leader-mcp.sh`, which pins the reviewed commit (`2b7b9b3`) and builds it on first start (about 10 seconds). New sessions in this repo load it; a session that is already running does not.

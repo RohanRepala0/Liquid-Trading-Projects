@@ -1,0 +1,157 @@
+{
+ "league": "NBA",
+ "season": "2025-26",
+ "scored_games": 1231,
+ "games_with_close": 974,
+ "environment": {
+  "games": 1225.0,
+  "neutral_games": 6.0,
+  "home_edge": 1.7265,
+  "margin_std": 16.4323,
+  "home_win_rate": 0.5543,
+  "ties": 0.0,
+  "mean_total": 231.2057,
+  "points_per_team": 115.6029
+ },
+ "scores": [
+  {
+   "source": "points model (walk-forward)",
+   "period": "full season",
+   "games": 974,
+   "log_loss": 0.606,
+   "brier": 0.2085
+  },
+  {
+   "source": "Elo K20 (538-style)",
+   "period": "full season",
+   "games": 974,
+   "log_loss": 0.6077,
+   "brier": 0.21
+  },
+  {
+   "source": "Elo course defaults",
+   "period": "full season",
+   "games": 974,
+   "log_loss": 0.6071,
+   "brier": 0.2094
+  },
+  {
+   "source": "DK close, mult devig",
+   "period": "full season",
+   "games": 974,
+   "log_loss": 0.571,
+   "brier": 0.1948
+  },
+  {
+   "source": "DK close, add devig",
+   "period": "full season",
+   "games": 974,
+   "log_loss": 0.5704,
+   "brier": 0.1948
+  },
+  {
+   "source": "DK close, power devig",
+   "period": "full season",
+   "games": 974,
+   "log_loss": 0.5703,
+   "brier": 0.1948
+  },
+  {
+   "source": "DK close, shin devig",
+   "period": "full season",
+   "games": 974,
+   "log_loss": 0.5704,
+   "brier": 0.1948
+  },
+  {
+   "source": "points model (walk-forward)",
+   "period": "from 2026-01-15",
+   "games": 628,
+   "log_loss": 0.5805,
+   "brier": 0.1964
+  },
+  {
+   "source": "Elo K20 (538-style)",
+   "period": "from 2026-01-15",
+   "games": 628,
+   "log_loss": 0.5754,
+   "brier": 0.195
+  },
+  {
+   "source": "Elo course defaults",
+   "period": "from 2026-01-15",
+   "games": 628,
+   "log_loss": 0.5758,
+   "brier": 0.1948
+  },
+  {
+   "source": "DK close, mult devig",
+   "period": "from 2026-01-15",
+   "games": 628,
+   "log_loss": 0.5223,
+   "brier": 0.1736
+  },
+  {
+   "source": "DK close, add devig",
+   "period": "from 2026-01-15",
+   "games": 628,
+   "log_loss": 0.5196,
+   "brier": 0.1729
+  },
+  {
+   "source": "DK close, power devig",
+   "period": "from 2026-01-15",
+   "games": 628,
+   "log_loss": 0.5182,
+   "brier": 0.1726
+  },
+  {
+   "source": "DK close, shin devig",
+   "period": "from 2026-01-15",
+   "games": 628,
+   "log_loss": 0.5196,
+   "brier": 0.1729
+  }
+ ],
+ "information_test": {
+  "close_coef": 1.047,
+  "close_se": 0.152,
+  "model_coef": 0.03,
+  "model_se": 0.232,
+  "close_alone_slope": 1.064,
+  "close_alone_se": 0.082
+ },
+ "back_the_model": [
+  {
+   "min_disagreement": 0.02,
+   "bets": 849,
+   "roi_at_dk_price": -0.1124,
+   "roi_at_no_vig_price": -0.0744
+  },
+  {
+   "min_disagreement": 0.04,
+   "bets": 715,
+   "roi_at_dk_price": -0.1504,
+   "roi_at_no_vig_price": -0.1141
+  },
+  {
+   "min_disagreement": 0.06,
+   "bets": 586,
+   "roi_at_dk_price": -0.1831,
+   "roi_at_no_vig_price": -0.1482
+  },
+  {
+   "min_disagreement": 0.08,
+   "bets": 476,
+   "roi_at_dk_price": -0.2262,
+   "roi_at_no_vig_price": -0.1932
+  },
+  {
+   "min_disagreement": 0.1,
+   "bets": 377,
+   "roi_at_dk_price": -0.1552,
+   "roi_at_no_vig_price": -0.1192
+  }
+ ],
+ "course_commit": "bcf3292"
+}
