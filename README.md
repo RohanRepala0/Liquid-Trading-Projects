@@ -9,6 +9,14 @@ Research on Liquid's sports prediction markets (HIP-4 on Hyperliquid), run from 
 
 The engine's third companion handoff (odds feed, consensus, usage model) lives with that code in [NBA_RFQ_2026_Models](https://github.com/RohanRepala0/NBA_RFQ_2026_Models/blob/main/HANDOFF.md).
 
+## Sports-leader MCP (installed for sessions in this repo)
+
+[`WalrusQuant/sports-leader-mcp`](https://github.com/WalrusQuant/sports-leader-mcp) (MIT) is a keyless MCP server: ESPN schedules, injuries, lineups, rosters and player logs, Kalshi and Polymarket prices, and a historical Parquet export. `.mcp.json` starts it through `tools/sports-leader-mcp.sh`, which pins the reviewed commit (`2b7b9b3`) and builds it on first start (about 10 seconds). New sessions in this repo load it; a session that is already running does not.
+
+**FanDuel guard.** ESPN's odds feed includes FanDuel (provider 37), so `.claude/settings.json` denies the five tools that return sportsbook lines or a cross-book consensus: `get_game_odds`, `get_slate`, `get_scoreboard`, `get_game_summary` and `get_futures`. Use `get_game_preview` (injuries, lineups, Kalshi and Polymarket US prices; it says "No sportsbook lines"), `get_market_odds`, `get_injuries` and `get_team_injuries` instead. The `espn://.../odds` resource is not blocked by those rules: don't read it.
+
+Kalshi and Polymarket prices are shown for reference only. Adding them to the engine as venues needs Rohan's OK (engine handoff, section 9).
+
 ## Rules that apply everywhere
 
 - No FanDuel data: any bookmaker ID containing `fanduel` (sportsbook and FanDuel Predicts) is dropped, and tests fail if one reaches storage.

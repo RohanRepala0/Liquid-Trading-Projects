@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sports-leader": {
+      "command": "bash",
+      "args": ["tools/sports-leader-mcp.sh"]
+    }
+  }
+}

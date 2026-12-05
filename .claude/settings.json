@@ -1,0 +1,12 @@
+{
+  "enabledMcpjsonServers": ["sports-leader"],
+  "permissions": {
+    "deny": [
+      "mcp__sports-leader__get_game_odds",
+      "mcp__sports-leader__get_slate",
+      "mcp__sports-leader__get_scoreboard",
+      "mcp__sports-leader__get_game_summary",
+      "mcp__sports-leader__get_futures"
+    ]
+  }
+}
