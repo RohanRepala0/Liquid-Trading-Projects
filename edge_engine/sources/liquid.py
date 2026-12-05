@@ -36,6 +36,7 @@ class LiquidMarket:
     title: str
     counted_play: str | None
     official_source: str | None
+    resolution_deadline: datetime | None = None
 
 
 def _meta_time(path: Path) -> datetime | None:
@@ -47,6 +48,12 @@ def _meta_time(path: Path) -> datetime | None:
 
 def _saved_meta_candidates() -> list[Path]:
     return sorted(list((RAW_DIR / "liquid").glob("*_outcomeMeta.json.gz")), key=lambda p: p.name)
+
+
+def read_meta(path: Path) -> dict:
+    """A saved outcomeMeta body (gzipped JSON, either the engine's or the testing scheduler's)."""
+    with gzip.open(path, "rt") as f:
+        return json.loads(f.read())
 
 
 def load_meta(client: HLClient, now: datetime) -> tuple[dict, Path, str]:
@@ -92,7 +99,8 @@ def markets(meta: dict, start: datetime, end: datetime) -> list[LiquidMarket]:
             continue
         out.append(LiquidMarket(market_id=mid, team0=tricode(s0.name), team1=tricode(s1.name),
                                 name0=s0.name, name1=s1.name, tip_utc=tip, title=s0.title,
-                                counted_play=s0.counted_play, official_source=s0.official_source))
+                                counted_play=s0.counted_play, official_source=s0.official_source,
+                                resolution_deadline=s0.ends_at))
     return sorted(out, key=lambda m: (m.tip_utc, int(m.market_id)))
 
 

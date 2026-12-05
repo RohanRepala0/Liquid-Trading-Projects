@@ -11,7 +11,8 @@ import subprocess
 import sys
 import time
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 from .config import CHECKPOINTS_H, INVENTORY_WINDOW_H, RAW_DIR, ROOT, SWEEP_EVERY_MIN
 from .hl_client import HLClient, utcnow
@@ -98,10 +99,40 @@ def targets_for(u: Universe, when: datetime, label: str, due: list[str], mirror_
     return out
 
 
+def et_date(t: datetime) -> date:
+    return t.astimezone(ZoneInfo("America/New_York")).date()
+
+
+ENGINE_CHECKPOINTS = ("T-30m", "T-2h")        # edge cards are logged at these (engine handoff stage 5)
+
+
+def engine_checkpoint(u: "Universe", label: str, due: list[str]) -> None:
+    """Run the edge engine's checkpoint (ingest + benchmark + cards) for the slates of the games that
+    just hit T-2h or T-30m. Runs right after the sweep, so the engine reuses these books."""
+    at = next((cp for cp in ENGINE_CHECKPOINTS if cp in label.split("+")), None)
+    if at is None or not due:
+        return
+    by_id = {m.market_id: m for m in u.games}
+    days = sorted({et_date(by_id[i].tip_utc) for i in due if i in by_id and by_id[i].tip_utc})
+    for day in days:
+        try:
+            r = subprocess.run([sys.executable, "-m", "edge_engine", "checkpoint", "--date", day.isoformat(),
+                                "--at", at], cwd=ROOT.parent, capture_output=True, text=True, timeout=300)
+        except subprocess.TimeoutExpired:
+            log(f"engine {at} {day}: timed out")
+            continue
+        if r.returncode != 0:
+            log(f"engine {at} {day}: failed: {r.stderr.strip()[-300:]}")
+            continue
+        verdicts = [line.split("Verdict: ", 1)[1][:160] for line in r.stdout.splitlines() if "Verdict: " in line]
+        log(f"engine {at} {day}: {len(verdicts)} cards: " + " | ".join(verdicts))
+
+
 def git_sync(message: str):
-    paths = ["liquid_sports_test/data/raw"]
+    cwd = ROOT.parent
+    paths = [p for p in ("liquid_sports_test/data/raw", "edge_engine/data/raw/liquid", "edge_engine/reports/cards")
+             if (cwd / p).exists()]
     try:
-        cwd = ROOT.parent
         subprocess.run(["git", "add", *paths], cwd=cwd, check=True, capture_output=True)
         diff = subprocess.run(["git", "diff", "--cached", "--quiet", "--", *paths], cwd=cwd)
         if diff.returncode == 0:
@@ -184,6 +215,8 @@ def run(max_minutes: float = 115, push: bool = True) -> int:
             con.close()
         log(f"sweep {label} due={due} books={n} file={path.name} errors={len(errors)}")
         last_event = when
+        if not errors:
+            engine_checkpoint(u, label, due)
         if errors:
             fails += 1
             log(f"ERROR: {errors[0]}")

@@ -43,3 +43,39 @@ DEFAULT_BOOK_WEIGHT = 1.0
 MIN_BOOKS = 2
 OVERROUND_RANGE = (0.98, 1.25)               # a book's pair outside this is skipped, with a note
 GAME_WINNER_MODEL = None                     # v1: consensus is fair value ("benchmark only")
+
+# --- Stage 3 signals (handoff section 4, stage 3) ---------------------------------------------
+# One row per type, never merged. Arb, news and informed flow are listed so a row can name them,
+# but v1 only fires +EV and stale-line (arb needs a second venue; news needs an injury feed).
+SIGNAL_TYPES = ("arb", "plus_ev", "stale_line", "news", "informed_flow")
+PLUS_EV_MIN_C = 2.0                          # venue ask at least this far below fair value
+PLUS_EV_MIN_C_MODEL_ONLY = 4.0               # wider when fair value is a model with no market support
+STALE_BENCH_MOVE_C = 1.5                     # benchmark moved at least this much...
+STALE_WINDOW_MIN = 30.0                      # ...over this window...
+STALE_WINDOW_SLACK_MIN = 20.0                # (the earlier benchmark may be up to 50 minutes old)
+STALE_VENUE_SHARE = 0.5                      # ...while the venue moved less than half as far
+
+# --- Stage 4 gates ----------------------------------------------------------------------------
+TICKET_USD = 250.0                           # intended size for depth and slippage (testing handoff)
+DEPTH_BAND_C = 1.0                           # dollars within 1c of mid...
+DEPTH_MAX_SHARE = 0.25                       # ...must be at least 4x the ticket
+SLIPPAGE_BAND_C = 3.0                        # levels more than 3c past mid are placeholders
+FEE_RATE = 0.009                             # fraction of notional, charged on the buy
+FEE_SOURCE = ("assumption: 0.90% of notional, as stated by Co-Invest `help` on 2026-12-04; "
+              "not yet read from an order preview")
+FRESH_MAX_MIN = 30.0
+FRESH_MAX_MIN_NEWS = 5.0
+NET_EDGE_MIN_C = 2.0                         # net of slippage and fees, under BOTH devig methods
+NET_EDGE_MIN_C_MODEL_ONLY = 4.0
+NEAR_FAIL_SHARE = 0.8                        # a passing gate within 80% of its limit is listed as a risk
+# Settlement: US sportsbook moneylines count overtime, as Liquid's NBA markets do. Postponements are
+# the open question: Liquid keeps a market open until its resolution deadline (tip + 90 days), while
+# sportsbooks usually void a moneyline on a game that isn't played within a day or two. Until Rohan
+# confirms the rules match, the gate treats them as unknown, and unknown fails (handoff: any
+# mismatch or unknown rule fails).
+BENCHMARK_COUNTED_PLAY = "the full game including overtime"
+POSTPONEMENT_RULES_MATCH = None              # None = unknown (fails); True only on Rohan's OK
+
+# --- Stage 5 cards ----------------------------------------------------------------------------
+CARD_CHECKPOINTS_MIN = {"T-2h": 120, "T-30m": 30}
+CARDS_DIR = REPORTS_DIR / "cards"

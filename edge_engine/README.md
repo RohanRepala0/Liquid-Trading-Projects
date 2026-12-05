@@ -10,9 +10,9 @@ A sports intelligence layer for Liquid's Co-Invest that knows when to say "no ed
 |---|---|---|
 | 1 Ingest | `sources/sgo.py`, `sources/liquid.py`, `events.py`, `quality.py`, `ingest.py` | Week 1: done. News feed pending (see below) |
 | 2 Benchmark | `benchmark.py` | Week 1: game winners and player points consensus done. Usage model not wired in yet |
-| 3 Signals | | Week 2 |
-| 4 Risk gates | | Week 2 (depth, slippage and settlement checks exist in `liquid_sports_test`) |
-| 5 Edge cards | | Week 2 |
+| 3 Signals | `signals.py` (inputs from `state.py`) | Week 2: +EV and stale-line done, one type per row. Arb, news and informed flow not fired yet |
+| 4 Risk gates | `gates.py` | Week 2: all eight gates done; every result is logged with its value and threshold |
+| 5 Edge cards | `cards.py` | Week 2: one card per market as JSON plus markdown under `reports/cards/<ET date>/`, logged before tip |
 | 6 Evaluation | | Week 3 |
 
 Latest output: [`reports/slate_2026-12-04_3d.md`](reports/slate_2026-12-04_3d.md).
@@ -24,11 +24,31 @@ pip install -r requirements.txt
 export SPORTS_ODDS_API_KEY=...            # or put it in .env (gitignored); never printed or logged
 python -m edge_engine ingest --date 2026-12-05 --days 1    # ET slate date
 python -m edge_engine benchmark
+python -m edge_engine cards --at T-2h --date 2026-12-05  # stages 3-5 on the stored data
+python -m edge_engine checkpoint --date 2026-12-05 --at T-30m   # ingest + benchmark + cards
 python -m edge_engine report --date 2026-12-05
 pytest
 ```
 
-`signals`, `gates`, `cards`, `grade` and `report --week` exist as commands and exit with "not built yet" until their week.
+The WS1 snapshot scheduler (`python -m liquid_sports_test.cli run`) calls `checkpoint` right after its T-2h and T-30m sweeps, so cards are logged before every tip without anyone running them. `grade` and `report --week` are stage 6 (Week 3) and exit with "not built yet".
+
+### Stage 3-5 rules, as built
+
+| | Rule |
+|---|---|
+| +EV | Liquid's best ask is at least 2¢ below fair value under **both** devig methods (4¢ if `model_only`) |
+| Stale line | Benchmark moved at least 1.5¢ over 30 minutes (the earlier benchmark may be up to 50 minutes old) and Liquid's mid followed less than half of it; the signal is on the side whose fair value rose |
+| Executable price | The ask, never the mid. Buying the outcome-1 team walks the mirrored outcome-0 book |
+| Depth | $250 ticket at most 25% of the dollars within 1¢ of mid |
+| Slippage | Walk the book; the ticket must fill within 3¢ of mid. The average fill is the cost basis |
+| Fees | 0.90% of notional, **a labeled assumption** from Co-Invest `help` until an order preview confirms it; printed on every card |
+| Freshness | Liquid book and benchmark inputs under 30 minutes old (5 for news) |
+| Settlement | Liquid's counted play must equal the sportsbooks' ("the full game including overtime"), its scheduled start within 3 hours of the sportsbook tip, and the postponement rules must be confirmed. **They are not yet**, so this gate fails on every card: see below |
+| Eligibility | Before tip, market in the latest Liquid listing and before its resolution deadline, venue allowed |
+| Net edge | Fair value minus average fill minus fee, the lower of the two devig methods, at least 2¢ (4¢ `model_only`) |
+| Verdict | "EDGE" only when every gate passes on the card's side; otherwise "NO EDGE" plus every failed gate |
+
+**The postponement question (Rohan's call).** Liquid keeps an NBA market open until its resolution deadline, 90 days after tip. US sportsbooks usually void a moneyline on a game not played within a day or two. The handoff says any unknown or mismatched rule fails the settlement gate, so `POSTPONEMENT_RULES_MATCH = None` in `config.py` and no card can say "EDGE" until that is set to `True`. NBA postponements are rare, so the practical risk is small, but the switch is a judgment for Rohan, not the code.
 
 ## What it reuses
 
@@ -62,4 +82,6 @@ pytest
 
 - **News.** SportsGameOdds player records carry no injury status, so `news` stays empty. Next source: CourtAI's injury tools (when run inside Claude Code) or the official NBA injury report.
 - **Usage model** as stage 2's independent model for player points, and its v0 regression test.
-- **Acceptance tests still to come** with their stages: settlement mismatch fails the gate, and one signal row never carries two types.
+- **News signals.** The sports-leader MCP (installed for sessions in this repo) gives ESPN injuries and lineups through `get_game_preview`; wiring that into `news` is next.
+- **Arb and informed flow** (need a second venue, and fill-level data).
+- **Fees from an order preview** (testing handoff WS5) to replace the 0.90% assumption.
