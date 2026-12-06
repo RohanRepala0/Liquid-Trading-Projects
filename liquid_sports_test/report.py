@@ -147,18 +147,20 @@ def chart(m: pd.DataFrame, path):
     med = (g.groupby("bucket").agg(ask_1c=("ask_1c", "median"), n=("market_id", "nunique"),
                                    h=("hours_to_tip", "median"))
            .reindex([b for _, _, b in BUCKETS]).dropna())
-    xs = list(med.h)  # each median sits at its bucket's median hours-to-tip
+    # Each median is drawn at its bucket's middle on the log axis (48h+ runs to the 72 h inventory window),
+    # so neighbouring labels cannot collide when two buckets' snapshots bunch near a shared edge.
+    mid_h = {name: (lo * min(hi, 72)) ** 0.5 if lo > 0 else (5 / 60 * hi) ** 0.5 for lo, hi, name in BUCKETS}
+    xs = [mid_h[b] for b in med.index]
     ax.plot(xs, med.ask_1c, color="#257de0", lw=2, marker="o", ms=8, zorder=3,
             markeredgecolor="#ffffff", markeredgewidth=2)
     for x, (b, r) in zip(xs, med.iterrows()):
         n = int(r.n)
         ax.annotate(f"${r.ask_1c:,.0f}\n{n} game{'s' if n != 1 else ''}", (x, r.ask_1c),
-                    textcoords="offset points", xytext=(0, 10), ha="center", fontsize=8, color="#191919")
+                    textcoords="offset points", xytext=(0, 10), ha="center", fontsize=8, color="#191919",
+                    bbox=dict(boxstyle="round,pad=0.2", fc="#ffffff", ec="none", alpha=0.9), zorder=4)
     ax.axhline(BASELINE["median_ask_1c"], color="#666666", lw=1, ls=(0, (4, 3)), zorder=2)
-    ax.annotate(f"Oct 29 baseline median ${BASELINE['median_ask_1c']:,.0f}", (58, BASELINE["median_ask_1c"]),
-                textcoords="offset points", xytext=(2, 4), ha="left", fontsize=8, color="#666666")
     ax.set_xscale("log")
-    ax.set_xlim(60, 0.07)
+    ax.set_xlim(75, 0.07)
     ticks = [48, 24, 12, 6, 2, 1, 0.5, 5 / 60 * 1.0001]
     ax.set_xticks(ticks)
     ax.set_xticklabels(["48h", "24h", "12h", "6h", "2h", "1h", "30m", "5m"])
@@ -176,10 +178,12 @@ def chart(m: pd.DataFrame, path):
     first, last = m.ts.min(), m.ts.max()
     fig.text(0.012, 0.965, "Liquid NBA game books: ask-side $ within 1¢ of mid, by hours to tip",
              fontsize=11, color="#191919", ha="left", va="top")
-    fig.text(0.012, 0.915, f"Blue: median by time bucket. Gray: one line per game (outcome 0, first-listed team). "
-                           f"Public Hyperliquid books, {first:%b %d %H:%M}–{last:%b %d %H:%M} UTC.",
-             fontsize=7.5, color="#666666", ha="left", va="top")
-    fig.tight_layout(rect=(0, 0, 1, 0.89))
+    fig.text(0.012, 0.915, "Blue: median of each time bucket, drawn at the bucket's middle. Gray: one line per game "
+                           f"(outcome 0, first-listed team).\nDashed: Oct 29 baseline median "
+                           f"${BASELINE['median_ask_1c']:,.0f}. Public Hyperliquid books, "
+                           f"{first:%b %d %H:%M}–{last:%b %d %H:%M} UTC.",
+             fontsize=7.5, color="#666666", ha="left", va="top", linespacing=1.4)
+    fig.tight_layout(rect=(0, 0, 1, 0.86))
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path)
     plt.close(fig)
