@@ -15,3 +15,9 @@ Until 2026-12-06 01:00Z a checkpoint run built a card for every game on the slat
 | 2026-12-06_WAS@NYK_T-30m_20261206T000118Z | T-30m | 1379 |
 
 All nine say NO EDGE. Fixed in two places: `cards.run` builds a named-checkpoint card only for games at that checkpoint, and the scheduler runs the engine only for games whose own T-2h or T-30m is the event. Tests: `test_named_checkpoint_skips_games_not_at_it` and `liquid_sports_test/tests/test_scheduler.py`.
+
+## Missed cards
+
+| Game | Checkpoint | Due | Why |
+|---|---|---|---|
+| 2026-12-06 MIL@UTA | T-2h | 20:00Z | The 20:00Z sweep was also PHX@HOU's T-30m; the scheduler ran only the first engine checkpoint in a merged sweep. Fixed in 98ab650 (`test_one_sweep_with_two_engine_checkpoints_runs_both`). The book was still snapshotted. |
