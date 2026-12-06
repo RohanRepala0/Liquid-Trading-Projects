@@ -1,0 +1,129 @@
+{
+ "card_version": 1,
+ "at": "T-30m",
+ "ts": "2026-12-06T00:01:18Z",
+ "event_id": "2026-12-06_MIL@UTA",
+ "market_key": "ml",
+ "market": {
+  "event": "Milwaukee Bucks at Utah Jazz",
+  "side": "home",
+  "team": "UTA",
+  "venue": "liquid",
+  "liquid_market_id": "56981",
+  "liquid_outcome": "0",
+  "tip_utc": "2026-12-06T22:00:00Z",
+  "minutes_to_tip": 1319
+ },
+ "price": {
+  "ask_c": 57.606,
+  "spread_c": 0.46999999999999886,
+  "mid_c": 57.371,
+  "depth_within_1c_usd": 768.30873,
+  "ticket_usd": 250.0,
+  "avg_fill_c": 57.6068778734189,
+  "fee_c": 0.51846190086077,
+  "book_fetched_at": "2026-12-06T00:01:16Z"
+ },
+ "no_vig": {
+  "power": 0.5980486282930539,
+  "multiplicative": 0.5922823613564416,
+  "n_books": 6,
+  "books": "betmgm,bovada,caesars,draftkings,espnbet,williamhill",
+  "benchmark_ts": "2026-12-06T00:01:17Z"
+ },
+ "benchmark_abstain": null,
+ "fair_value": "benchmark only",
+ "net_edge_c": {
+  "power": 1.6795230550257199,
+  "multiplicative": 1.1028963613644944
+ },
+ "net_edge_min_c": 1.1028963613644944,
+ "other_side": {
+  "side": "away",
+  "net_edge_min_c": -3.421018985384963
+ },
+ "evidence": {
+  "signals": [],
+  "news": "not connected yet (no injury feed in the engine)"
+ },
+ "gates": [
+  {
+   "gate": "executable_price",
+   "passed": true,
+   "value": 57.606,
+   "threshold": null,
+   "note": "buy at the best ask",
+   "near_fail": false
+  },
+  {
+   "gate": "depth",
+   "passed": false,
+   "value": 0.32539002908375125,
+   "threshold": 0.25,
+   "note": "$250 vs $768 offered within 1\u00a2 of mid",
+   "near_fail": true
+  },
+  {
+   "gate": "slippage",
+   "passed": true,
+   "value": 0.0008778734189007764,
+   "threshold": 3.0,
+   "note": "$250 averages 57.607\u00a2",
+   "near_fail": false
+  },
+  {
+   "gate": "fees",
+   "passed": true,
+   "value": 0.51846190086077,
+   "threshold": null,
+   "note": "assumption: 0.90% of notional, as stated by Co-Invest `help` on 2026-12-04; not yet read from an order preview",
+   "near_fail": false
+  },
+  {
+   "gate": "freshness",
+   "passed": true,
+   "value": 0.03481348333333333,
+   "threshold": 30.0,
+   "note": "liquid book 0 min old, benchmark inputs 0 min old",
+   "near_fail": false
+  },
+  {
+   "gate": "settlement",
+   "passed": false,
+   "value": null,
+   "threshold": null,
+   "note": "postponement rule unconfirmed: Liquid stays open until its resolution deadline (2027-03-06); sportsbook moneylines usually void a game not played within a day or two",
+   "near_fail": false
+  },
+  {
+   "gate": "eligibility",
+   "passed": true,
+   "value": null,
+   "threshold": null,
+   "note": "before tip; market listed; venue allowed",
+   "near_fail": false
+  },
+  {
+   "gate": "net_edge",
+   "passed": false,
+   "value": 1.1028963613644944,
+   "threshold": 2.0,
+   "note": "fair value minus average fill minus fee, the lower of the two devig methods",
+   "near_fail": false
+  }
+ ],
+ "settlement": {
+  "counted_play": "the full game including overtime",
+  "official_source": "nba.com",
+  "scheduled_start": "2026-12-06T22:00:00+00:00",
+  "resolution_deadline": "2027-03-06T22:00:00+00:00",
+  "meta_file": "20261205T230037Z_outcomeMeta.json.gz"
+ },
+ "risks": [
+  "depth: $250 vs $768 offered within 1\u00a2 of mid",
+  "settlement: postponement rule unconfirmed: Liquid stays open until its resolution deadline (2027-03-06); sportsbook moneylines usually void a game not played within a day or two",
+  "fees: assumption: 0.90% of notional, as stated by Co-Invest `help` on 2026-12-04; not yet read from an order preview"
+ ],
+ "verdict": "NO EDGE",
+ "reason": "depth: $250 vs $768 offered within 1\u00a2 of mid; settlement: postponement rule unconfirmed: Liquid stays open until its resolution deadline (2027-03-06); sportsbook moneylines usually void a game not played within a day or two; net edge +1.10\u00a2 is below the 2\u00a2 threshold"
+}

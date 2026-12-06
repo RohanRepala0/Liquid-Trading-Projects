@@ -1,0 +1,129 @@
+{
+ "card_version": 1,
+ "at": "T-30m",
+ "ts": "2026-12-06T00:01:15Z",
+ "event_id": "2026-12-05_BOS@DET",
+ "market_key": "ml",
+ "market": {
+  "event": "Boston Celtics at Detroit Pistons",
+  "side": "away",
+  "team": "BOS",
+  "venue": "liquid",
+  "liquid_market_id": "56977",
+  "liquid_outcome": "1",
+  "tip_utc": "2026-12-06T00:30:00Z",
+  "minutes_to_tip": 29
+ },
+ "price": {
+  "ask_c": 65.068,
+  "spread_c": 0.030000000000001137,
+  "mid_c": 65.053,
+  "depth_within_1c_usd": 661.9913499999999,
+  "ticket_usd": 250.0,
+  "avg_fill_c": 65.17635675437742,
+  "fee_c": 0.5865872107893968,
+  "book_fetched_at": "2026-12-06T00:01:14Z"
+ },
+ "no_vig": {
+  "power": 0.6586274770005489,
+  "multiplicative": 0.6486132301218944,
+  "n_books": 6,
+  "books": "betmgm,bovada,caesars,draftkings,espnbet,williamhill",
+  "benchmark_ts": "2026-12-06T00:01:15Z"
+ },
+ "benchmark_abstain": null,
+ "fair_value": "benchmark only",
+ "net_edge_c": {
+  "power": 0.0998037348880767,
+  "multiplicative": -0.9016209529773751
+ },
+ "net_edge_min_c": -0.9016209529773751,
+ "other_side": {
+  "side": "home",
+  "net_edge_min_c": -1.5255624937619965
+ },
+ "evidence": {
+  "signals": [],
+  "news": "not connected yet (no injury feed in the engine)"
+ },
+ "gates": [
+  {
+   "gate": "executable_price",
+   "passed": true,
+   "value": 65.068,
+   "threshold": null,
+   "note": "buy at the best ask",
+   "near_fail": false
+  },
+  {
+   "gate": "depth",
+   "passed": false,
+   "value": 0.3776484390619304,
+   "threshold": 0.25,
+   "note": "$250 vs $662 offered within 1\u00a2 of mid",
+   "near_fail": true
+  },
+  {
+   "gate": "slippage",
+   "passed": true,
+   "value": 0.10835675437742509,
+   "threshold": 3.0,
+   "note": "$250 averages 65.176\u00a2",
+   "near_fail": false
+  },
+  {
+   "gate": "fees",
+   "passed": true,
+   "value": 0.5865872107893968,
+   "threshold": null,
+   "note": "assumption: 0.90% of notional, as stated by Co-Invest `help` on 2026-12-04; not yet read from an order preview",
+   "near_fail": false
+  },
+  {
+   "gate": "freshness",
+   "passed": true,
+   "value": 0.0262212,
+   "threshold": 30.0,
+   "note": "liquid book 0 min old, benchmark inputs 0 min old",
+   "near_fail": false
+  },
+  {
+   "gate": "settlement",
+   "passed": false,
+   "value": null,
+   "threshold": null,
+   "note": "postponement rule unconfirmed: Liquid stays open until its resolution deadline (2027-03-06); sportsbook moneylines usually void a game not played within a day or two",
+   "near_fail": false
+  },
+  {
+   "gate": "eligibility",
+   "passed": true,
+   "value": null,
+   "threshold": null,
+   "note": "before tip; market listed; venue allowed",
+   "near_fail": false
+  },
+  {
+   "gate": "net_edge",
+   "passed": false,
+   "value": -0.9016209529773751,
+   "threshold": 2.0,
+   "note": "fair value minus average fill minus fee, the lower of the two devig methods",
+   "near_fail": false
+  }
+ ],
+ "settlement": {
+  "counted_play": "the full game including overtime",
+  "official_source": "nba.com",
+  "scheduled_start": "2026-12-06T00:30:00+00:00",
+  "resolution_deadline": "2027-03-06T00:30:00+00:00",
+  "meta_file": "20261205T230037Z_outcomeMeta.json.gz"
+ },
+ "risks": [
+  "depth: $250 vs $662 offered within 1\u00a2 of mid",
+  "settlement: postponement rule unconfirmed: Liquid stays open until its resolution deadline (2027-03-06); sportsbook moneylines usually void a game not played within a day or two",
+  "fees: assumption: 0.90% of notional, as stated by Co-Invest `help` on 2026-12-04; not yet read from an order preview"
+ ],
+ "verdict": "NO EDGE",
+ "reason": "depth: $250 vs $662 offered within 1\u00a2 of mid; settlement: postponement rule unconfirmed: Liquid stays open until its resolution deadline (2027-03-06); sportsbook moneylines usually void a game not played within a day or two; net edge -0.90\u00a2 is below the 2\u00a2 threshold"
+}
