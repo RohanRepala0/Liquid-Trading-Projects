@@ -118,12 +118,11 @@ def at_engine_checkpoint(u: "Universe", at: str, due: list[str], when: datetime)
 def engine_checkpoint(u: "Universe", label: str, due: list[str], when: datetime) -> None:
     """Run the edge engine's checkpoint (ingest + benchmark + cards) for the slates of the games that
     just hit T-2h or T-30m. Runs right after the sweep, so the engine reuses these books."""
-    at = next((cp for cp in ENGINE_CHECKPOINTS if cp in label.split("+")), None)
-    if at is None:
-        return
     by_id = {m.market_id: m for m in u.games}
-    days = sorted({et_date(by_id[i].tip_utc) for i in at_engine_checkpoint(u, at, due, when)})
-    for day in days:
+    # one sweep can carry several engine checkpoints (one game's T-30m with another's T-2h): run each
+    runs = [(at, day) for at in ENGINE_CHECKPOINTS if at in label.split("+")
+            for day in sorted({et_date(by_id[i].tip_utc) for i in at_engine_checkpoint(u, at, due, when)})]
+    for at, day in runs:
         try:
             r = subprocess.run([sys.executable, "-m", "edge_engine", "checkpoint", "--date", day.isoformat(),
                                 "--at", at], cwd=ROOT.parent, capture_output=True, text=True, timeout=300)
