@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -22,6 +23,9 @@ import duckdb
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from edge_engine.cards import at_checkpoint  # noqa: E402
+
 OUT = ROOT / "dashboard" / "out"
 ENGINE_DB = ROOT / "edge_engine" / "data" / "edge.duckdb"
 WS1_DB = ROOT / "liquid_sports_test" / "data" / "liquid.duckdb"
@@ -106,6 +110,8 @@ def edge_cards(con) -> list[dict]:
     rows = []
     for r in df.itertuples():
         c = json.loads(r.card_json)
+        if not at_checkpoint(c.get("at", "now"), c["market"].get("minutes_to_tip", 0)):
+            continue                     # logged under the wrong label (see reports/cards/OFF_CHECKPOINT.md)
         failed = [g["gate"] for g in c.get("gates", []) if not g.get("passed")]
         rows.append({"card": f"{r.event_id} {c.get('at')} {clean(r.ts)}", "ts": clean(r.ts), "event_id": r.event_id,
                      "at": c.get("at"), "team": c["market"]["team"], "side": c["market"]["side"],
@@ -151,7 +157,7 @@ def main(argv=None):
             "liquid_vs_consensus": write("liquid_vs_consensus", liquid_vs_consensus(con),
                                          "edge_engine/data/edge.duckdb: benchmarks (home, ml) joined to Liquid's "
                                          f"quote fetched within {PAIR_MAX_MIN} minutes"),
-            "edge_cards": write("edge_cards", edge_cards(con), "edge_engine/data/edge.duckdb: edge_cards"),
+            "edge_cards": write("edge_cards", edge_cards(con), "edge_engine/data/edge.duckdb: edge_cards, leaving out cards whose label does not match their minutes to tip"),
         }
     finally:
         con.close()

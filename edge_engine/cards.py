@@ -128,12 +128,25 @@ def out_path(card: dict, out_dir: Path = CARDS_DIR) -> Path:
     return out_dir / d.isoformat() / f"{card['event_id']}_{card['at']}_{stamp(ts)}"
 
 
+# A card labelled with a named checkpoint is built only for games that are at that checkpoint, so a
+# slate-wide run (or a scheduler event that merges one game's T-30m with another's T-24h) cannot log a
+# "T-30m" card for a game that is hours away. `now` and any other label are not filtered.
+CHECKPOINT_MIN = {"T-2h": 120, "T-30m": 30}
+CHECKPOINT_TOLERANCE_MIN = 15
+
+
+def at_checkpoint(at: str, minutes_to_tip: float) -> bool:
+    nominal = CHECKPOINT_MIN.get(at)
+    return nominal is None or abs(minutes_to_tip - nominal) <= CHECKPOINT_TOLERANCE_MIN
+
+
 def run(store, now: datetime, *, at: str = "now", day: date | None = None, event_ids: list[str] | None = None,
         persist_signals: bool = True, persist_gates: bool = True, persist_cards: bool = True,
         out_dir: Path = CARDS_DIR, settlement: dict | None = None) -> dict:
     states = state_mod.load(store, now, event_ids=event_ids, settlement=settlement)
     if day is not None:
         states = [s for s in states if et_date(s.tip_utc) == day]
+    states = [s for s in states if at_checkpoint(at, (s.tip_utc - now).total_seconds() / 60)]
     summary = {"at": at, "now": iso_z(now), "markets": len(states), "signals": [], "cards": []}
     sig_rows, gate_rows, card_rows = [], [], []
     for st in states:

@@ -208,8 +208,9 @@ def _seed(store, *, tip=TIP, book_at=NOW - timedelta(minutes=2), bench_at=NOW - 
 
 
 def test_cards_run_logs_signals_gates_and_cards_before_tip(store, tmp_path, postponement_ok):
-    _seed(store)
-    out = cards.run(store, NOW, at="T-2h", out_dir=tmp_path, settlement={"54724": RULES})
+    t2 = TIP - timedelta(hours=2)
+    _seed(store, book_at=t2 - timedelta(minutes=2), bench_at=t2 - timedelta(minutes=1))
+    out = cards.run(store, t2, at="T-2h", out_dir=tmp_path, settlement={"54724": RULES})
     assert out["markets"] == 1 and out["cards"][0]["verdict"] == "EDGE"
     assert store.count("signals") == 1 and store.count("edge_cards") == 1
     assert store.count("gate_results") == len(gates.GATES)
@@ -232,3 +233,17 @@ def test_state_reads_only_rows_written_by_now(store):
     (st,) = load(store, NOW, settlement={"54724": RULES})
     assert st.book is None
     assert not gates.assess(st, "home").passed
+
+
+def test_named_checkpoint_skips_games_not_at_it(store, tmp_path):
+    """2026-12-06 00:01Z: Sunday's T-24h merged with BOS@DET's T-30m and logged 'T-30m' cards for
+    games 18 h away. A named checkpoint now builds cards only for games at it; `now` is unfiltered."""
+    _seed(store)                                                  # NOW is 180 min before TIP
+    for at in ("T-30m", "T-2h"):
+        out = cards.run(store, NOW, at=at, out_dir=tmp_path, settlement={"54724": RULES})
+        assert out["markets"] == 0
+    assert store.count("edge_cards") == 0 and not list(tmp_path.rglob("*.json"))
+    out = cards.run(store, NOW, at="now", out_dir=tmp_path, settlement={"54724": RULES})
+    assert out["markets"] == 1
+    assert cards.at_checkpoint("T-30m", 29) and cards.at_checkpoint("T-2h", 118)
+    assert not cards.at_checkpoint("T-30m", 1080) and not cards.at_checkpoint("T-2h", 270)

@@ -106,14 +106,23 @@ def et_date(t: datetime) -> date:
 ENGINE_CHECKPOINTS = ("T-30m", "T-2h")        # edge cards are logged at these (engine handoff stage 5)
 
 
-def engine_checkpoint(u: "Universe", label: str, due: list[str]) -> None:
+def at_engine_checkpoint(u: "Universe", at: str, due: list[str], when: datetime) -> list[str]:
+    """The games in `due` whose own `at` checkpoint is this event. One event can merge checkpoints of
+    different games (e.g. one game's T-30m with the next slate's T-24h), so `due` alone is not enough."""
+    by_id = {m.market_id: m for m in u.games}
+    off = timedelta(hours=CHECKPOINTS_H[at])
+    return [i for i in dict.fromkeys(due) if i in by_id and by_id[i].tip_utc
+            and abs((by_id[i].tip_utc - off - when).total_seconds()) <= 60]
+
+
+def engine_checkpoint(u: "Universe", label: str, due: list[str], when: datetime) -> None:
     """Run the edge engine's checkpoint (ingest + benchmark + cards) for the slates of the games that
     just hit T-2h or T-30m. Runs right after the sweep, so the engine reuses these books."""
     at = next((cp for cp in ENGINE_CHECKPOINTS if cp in label.split("+")), None)
-    if at is None or not due:
+    if at is None:
         return
     by_id = {m.market_id: m for m in u.games}
-    days = sorted({et_date(by_id[i].tip_utc) for i in due if i in by_id and by_id[i].tip_utc})
+    days = sorted({et_date(by_id[i].tip_utc) for i in at_engine_checkpoint(u, at, due, when)})
     for day in days:
         try:
             r = subprocess.run([sys.executable, "-m", "edge_engine", "checkpoint", "--date", day.isoformat(),
@@ -216,7 +225,7 @@ def run(max_minutes: float = 115, push: bool = True) -> int:
         log(f"sweep {label} due={due} books={n} file={path.name} errors={len(errors)}")
         last_event = when
         if not errors:
-            engine_checkpoint(u, label, due)
+            engine_checkpoint(u, label, due, when)
         if errors:
             fails += 1
             log(f"ERROR: {errors[0]}")
