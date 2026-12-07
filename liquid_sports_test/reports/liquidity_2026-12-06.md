@@ -1,12 +1,12 @@
 # Liquid NBA liquidity audit: 2026-12-06
 
-Generated 2026-12-06 23:00 UTC from 1974 book snapshots (Dec 04 19:49–Dec 06 23:00 UTC). Source: Hyperliquid's public `l2Book` for each HIP-4 outcome (the same books Co-Invest's `show_prediction_orderbook` shows; checked on market 54724). Prices in cents per $1 contract. Metric definitions: handoff section 5 (depth and fills count only levels within 3¢ of mid; slippage = average fill minus mid, so it includes half the spread). Paper mode was on; no orders were placed.
+Generated 2026-12-07 00:50 UTC from 2022 book snapshots (Dec 04 19:49–Dec 07 00:50 UTC). Source: Hyperliquid's public `l2Book` for each HIP-4 outcome (the same books Co-Invest's `show_prediction_orderbook` shows; checked on market 54724). Prices in cents per $1 contract. Metric definitions: handoff section 5 (depth and fills count only levels within 3¢ of mid; slippage = average fill minus mid, so it includes half the spread). Paper mode was on; no orders were placed.
 
 ## Headline (latest snapshot of each game)
 
 - **15 NBA games** listed with tip in the next 72 hours. Settlement rule on every one: "the full game including overtime" (15). Source: Hyperliquid's public `outcomeMeta`; no Co-Invest tool shows it.
-- **Median spread 0.600¢** (Oct 29 baseline: 0.27¢). **Median ask depth within 1¢ $1,817** (baseline: $917).
-- A $1,000 market buy of outcome 0 fills within 3¢ of mid on **11 of 15** games; $2,500 fills on **11 of 15**.
+- **Median spread 0.625¢** (Oct 29 baseline: 0.27¢). **Median ask depth within 1¢ $1,817** (baseline: $917).
+- A $1,000 market buy of outcome 0 fills within 3¢ of mid on **13 of 15** games; $2,500 fills on **11 of 15**.
 
 ## Per game (latest snapshot)
 
@@ -16,28 +16,28 @@ Generated 2026-12-06 23:00 UTC from 1974 book snapshots (Dec 04 19:49–Dec 06 2
 | Dallas Mavericks vs San Antonio Spurs (54725) | Fri 9:30 PM | 0.1 | DAL 25.3¢ | 0.277¢ | $2,936 | $719 | +0.14¢ | +0.27¢ | +0.43¢ | other side +0.36¢ | 14 | 48% |
 | Detroit Pistons vs Boston Celtics (56977) | Sat 7:30 PM | 0.1 | DET 36.3¢ | 0.625¢ | $240 | $5,241 | +0.87¢ | +1.65¢ | +2.30¢ | other side +0.38¢ | 12 | 83% |
 | Portland Trail Blazers vs Memphis Grizzlies (56978) | Sat 10:00 PM | 0.1 | POR 59.3¢ | 0.696¢ | $2,595 | $769 | +0.35¢ | +0.35¢ | +0.59¢ | other side +0.87¢ | 16 | 69% |
-| Houston Rockets vs Phoenix Suns (56980) | Sun 3:30 PM | 0.1 | HOU 77.6¢ | 0.600¢ | $5,686 | $6,780 | +0.30¢ | +0.30¢ | +0.31¢ | PHX +0.76¢ | 14 | 67% |
+| Houston Rockets vs Phoenix Suns (56980) | Sun 3:30 PM | 0.1 | HOU 77.6¢ | 0.600¢ | $5,686 | $6,780 | +0.30¢ | +0.30¢ | +0.31¢ | other side +0.76¢ | 14 | 67% |
 | Utah Jazz vs Milwaukee Bucks (56981) | Sun 5:00 PM | 0.1 | UTA 56.6¢ | 1.108¢ | $8,073 | $1,859 | +0.57¢ | +0.58¢ | +0.70¢ | MIL +0.57¢ | 15 | 72% |
 | New York Knicks vs Washington Wizards (56982) | Sun 6:00 PM | 0.1 | NYK 76.9¢ | 0.506¢ | $3,009 | $2,572 | +0.25¢ | +0.26¢ | +0.30¢ | WAS +0.90¢ | 15 | 66% |
 | Cleveland Cavaliers vs Orlando Magic (56983) | Sun 6:00 PM | 0.1 | CLE 52.9¢ | 0.545¢ | $1,817 | $6,257 | +0.27¢ | +0.27¢ | +0.67¢ | ORL +0.27¢ | 12 | 72% |
-| Minnesota Timberwolves vs Los Angeles Clippers (56984) | Sun 7:00 PM | 1.0 | MIN 69.7¢ | 0.347¢ | $13,311 | $1,754 | +0.17¢ | +0.24¢ | +0.58¢ | LAC +0.88¢ | 20 | 89% |
-| Oklahoma City Thunder vs Los Angeles Lakers (56986) | Sun 7:00 PM | 1.0 | OKC 52.0¢ | 0.056¢ | $1,038 | $655 | +0.07¢ | +0.22¢ | +1.10¢ | LAL +0.68¢ | 21 | 85% |
-| Denver Nuggets vs Sacramento Kings (56987) | Sun 9:00 PM | 3.0 | DEN 87.8¢ | 0.431¢ | $5,304 | $6,955 | +0.22¢ | +0.22¢ | +0.24¢ | SAC +0.36¢ | 25 | 73% |
-| Indiana Pacers vs Miami Heat (58384) | Mon 7:00 PM | 25.0 | IND 50.3¢ | 1.000¢ | $303 | $227 | only $467 fills | only $467 fills | only $467 fills | MIA only $396 fills | 6 | 44% |
-| Toronto Raptors vs Charlotte Hornets (58385) | Mon 7:30 PM | 25.5 | TOR 69.4¢ | 3.094¢ | $0 | $0 | +1.55¢ | only $927 fills | only $927 fills | CHA only $220 fills | 0 | 53% |
-| Chicago Bulls vs Brooklyn Nets (58390) | Mon 8:00 PM | 26.0 | CHI 59.9¢ | 0.507¢ | $758 | $546 | +0.32¢ | only $811 fills | only $811 fills | BKN only $374 fills | 14 | 46% |
-| New Orleans Pelicans vs Golden State Warriors (58391) | Mon 8:00 PM | 26.0 | NOP 37.7¢ | 1.181¢ | $411 | $538 | only $491 fills | only $491 fills | only $491 fills | GSW +0.67¢ | 12 | 25% |
+| Minnesota Timberwolves vs Los Angeles Clippers (56984) | Sun 7:00 PM | 0.1 | MIN 66.4¢ | 0.985¢ | $2,135 | $1,839 | +0.49¢ | +0.50¢ | +0.68¢ | LAC +0.70¢ | 11 | 42% |
+| Oklahoma City Thunder vs Los Angeles Lakers (56986) | Sun 7:00 PM | 0.1 | OKC 51.8¢ | 0.457¢ | $1,345 | $1,382 | +0.71¢ | +0.74¢ | +1.23¢ | LAL +0.34¢ | 11 | 79% |
+| Denver Nuggets vs Sacramento Kings (56987) | Sun 9:00 PM | 1.5 | DEN 88.5¢ | 0.238¢ | $20,546 | $689 | +0.12¢ | +0.12¢ | +0.16¢ | SAC only $827 fills | 20 | 71% |
+| Indiana Pacers vs Miami Heat (58384) | Mon 7:00 PM | 23.5 | IND 50.6¢ | 0.129¢ | $1,069 | $901 | +0.12¢ | +0.20¢ | only $1,112 fills | MIA only $944 fills | 18 | 28% |
+| Toronto Raptors vs Charlotte Hornets (58385) | Mon 7:30 PM | 24.0 | TOR 68.8¢ | 1.771¢ | $63 | $431 | +1.01¢ | +1.08¢ | only $1,151 fills | CHA only $284 fills | 5 | 40% |
+| Chicago Bulls vs Brooklyn Nets (58390) | Mon 8:00 PM | 24.5 | CHI 59.6¢ | 0.632¢ | $285 | $589 | +0.91¢ | only $852 fills | only $852 fills | BKN only $434 fills | 12 | 37% |
+| New Orleans Pelicans vs Golden State Warriors (58391) | Mon 8:00 PM | 24.5 | NOP 37.7¢ | 1.306¢ | $298 | $313 | only $378 fills | only $378 fills | only $378 fills | GSW only $890 fills | 7 | 33% |
 
 ## By hours to tip (all snapshots so far)
 
 | Hours to tip | Snapshots | Games | Median spread | Median ask $ ≤1¢ | Median bid $ ≤1¢ | Median ask $ ≤3¢ | Median $1,000 buy slippage |
 |---|---|---|---|---|---|---|---|
 | 48h+ | 164 | 11 | 0.332¢ | $604 | $583 | $729 | 0.47¢ |
-| 24-48h | 441 | 13 | 0.411¢ | $692 | $602 | $838 | 0.54¢ |
-| 6-24h | 360 | 10 | 0.131¢ | $2,049 | $1,556 | $2,811 | 0.28¢ |
-| 2-6h | 111 | 11 | 0.065¢ | $2,461 | $1,908 | $7,388 | 0.27¢ |
-| 30m-2h | 37 | 10 | 0.064¢ | $2,296 | $1,162 | $7,643 | 0.40¢ |
-| under 30m | 17 | 8 | 0.512¢ | $2,349 | $1,859 | $8,670 | 0.43¢ |
+| 24-48h | 454 | 13 | 0.417¢ | $680 | $587 | $837 | 0.55¢ |
+| 6-24h | 363 | 12 | 0.131¢ | $2,027 | $1,491 | $2,781 | 0.28¢ |
+| 2-6h | 113 | 11 | 0.068¢ | $2,466 | $2,038 | $7,557 | 0.27¢ |
+| 30m-2h | 41 | 11 | 0.069¢ | $2,335 | $1,162 | $8,105 | 0.37¢ |
+| under 30m | 21 | 10 | 0.506¢ | $2,135 | $1,839 | $7,629 | 0.58¢ |
 
 ## Checkpoints (ask $ within 1¢ / spread)
 
@@ -51,13 +51,13 @@ Generated 2026-12-06 23:00 UTC from 1974 book snapshots (Dec 04 19:49–Dec 06 2
 | Utah Jazz vs Milwaukee Bucks | $565 / 0.38¢ | $1,100 / 0.00¢ | $8,142 / 0.15¢ | $7,340 / 0.80¢ | $8,073 / 1.11¢ |
 | New York Knicks vs Washington Wizards | $1,490 / 1.74¢ | $5,327 / 0.07¢ | $2,840 / 0.00¢ | $1,342 / 0.51¢ | $3,009 / 0.51¢ |
 | Cleveland Cavaliers vs Orlando Magic | $682 / 0.21¢ | $614 / 0.42¢ | $1,075 / 0.18¢ | $524 / 0.25¢ | $1,817 / 0.55¢ |
-| Minnesota Timberwolves vs Los Angeles Clippers | $852 / 1.38¢ | $2,626 / 0.01¢ | $2,466 / 0.00¢ | – | – |
-| Oklahoma City Thunder vs Los Angeles Lakers | $187 / 0.10¢ | $713 / 0.50¢ | $904 / 0.03¢ | – | – |
-| Denver Nuggets vs Sacramento Kings | $253 / 0.34¢ | $9,329 / 0.00¢ | – | – | – |
-| Indiana Pacers vs Miami Heat | – | – | – | – | – |
-| Toronto Raptors vs Charlotte Hornets | – | – | – | – | – |
-| Chicago Bulls vs Brooklyn Nets | – | – | – | – | – |
-| New Orleans Pelicans vs Golden State Warriors | – | – | – | – | – |
+| Minnesota Timberwolves vs Los Angeles Clippers | $852 / 1.38¢ | $2,626 / 0.01¢ | $2,466 / 0.00¢ | $12,522 / 0.36¢ | $2,135 / 0.98¢ |
+| Oklahoma City Thunder vs Los Angeles Lakers | $187 / 0.10¢ | $713 / 0.50¢ | $904 / 0.03¢ | $683 / 0.01¢ | $1,345 / 0.46¢ |
+| Denver Nuggets vs Sacramento Kings | $253 / 0.34¢ | $9,329 / 0.00¢ | $8,588 / 0.24¢ | – | – |
+| Indiana Pacers vs Miami Heat | $1,529 / 0.06¢ | – | – | – | – |
+| Toronto Raptors vs Charlotte Hornets | $63 / 1.77¢ | – | – | – | – |
+| Chicago Bulls vs Brooklyn Nets | $285 / 0.63¢ | – | – | – | – |
+| New Orleans Pelicans vs Golden State Warriors | $298 / 1.31¢ | – | – | – | – |
 
 A dash means the checkpoint hasn't happened yet or came before the first snapshot. T-5m is the close.
 
@@ -65,12 +65,12 @@ A dash means the checkpoint hasn't happened yet or came before the first snapsho
 
 | Market | Price | Spread | Ask $ ≤1¢ | Bid $ ≤1¢ | $1,000 buy | Hrs to start |
 |---|---|---|---|---|---|---|
-| NBA champion 2026/2027: Oklahoma City Thunder (11492) | 9.1¢ | 0.186¢ | $79 | $152 | only $490 fills | – |
-| NBA champion 2026/2027: San Antonio Spurs (11493) | 24.7¢ | 0.019¢ | $759 | $1,231 | only $961 fills | – |
-| NBA champion 2026/2027: New York Knicks (11494) | 5.8¢ | 1.426¢ | $141 | $107 | only $174 fills | – |
-| NBA champion 2026/2027: Philadelphia 76ers (11495) | 10.3¢ | 0.294¢ | $22 | $121 | only $106 fills | – |
-| NBA champion 2026/2027: Minnesota Timberwolves (11496) | 8.4¢ | 0.972¢ | $110 | $194 | only $119 fills | – |
-| NBA champion 2026/2027: Boston Celtics (11497) | 8.6¢ | 1.103¢ | $8 | $1,809 | only $474 fills | – |
+| NBA champion 2026/2027: Oklahoma City Thunder (11492) | 9.1¢ | 0.185¢ | $74 | $152 | only $485 fills | – |
+| NBA champion 2026/2027: San Antonio Spurs (11493) | 24.6¢ | 0.060¢ | $251 | $355 | only $453 fills | – |
+| NBA champion 2026/2027: New York Knicks (11494) | 5.8¢ | 1.419¢ | $141 | $162 | only $174 fills | – |
+| NBA champion 2026/2027: Philadelphia 76ers (11495) | 10.2¢ | 0.329¢ | $27 | $356 | only $111 fills | – |
+| NBA champion 2026/2027: Minnesota Timberwolves (11496) | 8.8¢ | 1.856¢ | $41 | $173 | only $126 fills | – |
+| NBA champion 2026/2027: Boston Celtics (11497) | 8.6¢ | 1.107¢ | $8 | $1,809 | only $474 fills | – |
 | NBA champion 2026/2027: Miami Heat (11498) | 4.3¢ | 1.404¢ | $26 | $72 | only $26 fills | – |
 | NBA champion 2026/2027: Cleveland Cavaliers (11499) | 1.8¢ | 0.339¢ | $10 | $20 | only $10 fills | – |
 | NFL: Cleveland Browns vs Cincinnati Bengals (53179) | 24.5¢ | 1.399¢ | $45 | $4,890 | only $91 fills | -0.0 |
@@ -84,8 +84,8 @@ A dash means the checkpoint hasn't happened yet or came before the first snapsho
 | NFL: Denver Broncos vs Miami Dolphins (53189) | 92.0¢ | 0.574¢ | $6,664 | $2,292 | +0.29¢ | 0.1 |
 | NFL: New England Patriots vs Buffalo Bills (53191) | 20.9¢ | 0.751¢ | $562 | $2,681 | +0.95¢ | 0.1 |
 | NFL: Minnesota Vikings vs Carolina Panthers (53194) | 72.7¢ | 1.016¢ | $729 | $472 | +0.66¢ | 0.1 |
-| NFL: Pittsburgh Steelers vs Houston Texans (53196) | 45.6¢ | 0.127¢ | $2,659 | $7,620 | +0.27¢ | 4.0 |
-| NFL: Seattle Seahawks vs Dallas Cowboys (53200) | 74.0¢ | 0.001¢ | $11,245 | $1,708 | +0.02¢ | 27.9 |
+| NFL: Pittsburgh Steelers vs Houston Texans (53196) | 46.2¢ | 0.010¢ | $1,778 | $8,571 | +0.56¢ | 0.5 |
+| NFL: Seattle Seahawks vs Dallas Cowboys (53200) | 73.4¢ | 0.034¢ | $12,216 | $1,999 | +0.06¢ | 25.2 |
 | CS2: PGL Major Singapore S3: Nemiga vs Legacy (58758) | 57.7¢ | 0.087¢ | $4,375 | $3,293 | +0.11¢ | 9.9 |
 | CS2: PGL Major Singapore S3: Ninjas in Pyjamas vs Vitality (58759) | 20.6¢ | 0.298¢ | $362 | $371 | +0.97¢ | 9.9 |
 | CS2: PGL Major Singapore S3: 1win vs MOUZ (58761) | 20.7¢ | 0.366¢ | $349 | $578 | only $554 fills | 12.4 |
@@ -97,12 +97,12 @@ A dash means the checkpoint hasn't happened yet or came before the first snapsho
 
 | Market type | Books | Median hrs to start | Median spread | Median ask $ ≤1¢ | Median bid $ ≤1¢ | Median ask $ ≤3¢ | Median bid $ ≤3¢ | $1,000 fills both sides | Snapshot |
 |---|---|---|---|---|---|---|---|---|---|
-| NBA game | 15 | 0 | 0.600¢ | $1,817 | $1,754 | $6,801 | $6,276 | 11 of 15 | Dec 06 23:00Z |
-| NFL game | 13 | -0 | 0.859¢ | $181 | $1,708 | $3,693 | $4,935 | 8 of 13 | Dec 06 21:21Z |
+| NBA game | 15 | 0 | 0.625¢ | $1,817 | $1,382 | $6,066 | $6,276 | 10 of 15 | Dec 07 00:30Z |
+| NFL game | 13 | -0 | 0.859¢ | $181 | $1,999 | $3,766 | $4,935 | 8 of 13 | Dec 07 00:50Z |
 | English Premier League match (each 3-way outcome) | 30 | 20 | 0.141¢ | $1,272 | $2,415 | $1,682 | $2,666 | 24 of 30 | Dec 04 20:09Z |
 | CS2 game | 6 | 12 | 0.277¢ | $903 | $1,024 | $1,614 | $1,069 | 3 of 6 | Dec 04 20:07Z |
 | UEFA Champions League (future) | 6 | – | 0.263¢ | $153 | $263 | $382 | $383 | 0 of 6 | Dec 04 20:08Z |
-| NBA champion (future) | 8 | – | 0.655¢ | $53 | $136 | $146 | $263 | 0 of 8 | Dec 06 21:20Z |
+| NBA champion (future) | 8 | – | 0.723¢ | $34 | $167 | $150 | $277 | 0 of 8 | Dec 07 00:00Z |
 | USA National Football League (NFL) (future) | 6 | – | 0.117¢ | $55 | $108 | $59 | $108 | 1 of 6 | Dec 04 20:08Z |
 | English Premier League (future) | 6 | – | 0.782¢ | $40 | $71 | $46 | $95 | 1 of 6 | Dec 04 20:08Z |
 
@@ -112,7 +112,7 @@ Futures and soccer outcomes are Yes/No books, so "both sides" means Yes and No. 
 
 | | Oct 29 (5 games, ~7–10 days out) | 2026-12-06 (15 games, latest snapshot) |
 |---|---|---|
-| Median spread | 0.27¢ | 0.600¢ |
+| Median spread | 0.27¢ | 0.625¢ |
 | Median ask $ within 1¢ | $917 | $1,817 |
 
 ## Mirror check (outcome 1 vs outcome 0)
@@ -131,6 +131,7 @@ Outcome 1 was pulled 26 times. When it was pulled within 10 s of outcome 0 (15 p
 - **BOS@DET, the third game tracked into tip, did the opposite of Friday's SAS@DAL in the last minutes. DET's ask within 1c of mid built from $462 at T-24h to $1,996 at T-6h and $3,452 at T-2h, held $2,865 at T-30m, then fell to $240 at T-5m; the spread went from 0.01-0.03c to 0.62c and a $1,000 buy's slippage from 0.37c to 1.65c. The BOS side the engine priced thinned earlier: $1,570 within 1c at T-2h, $662 at T-30m, so a $250 ticket failed the depth gate (38% of depth vs the 25% cap). At T-5m the three games so far show $2,936 (DAL), $533 (ATL) and $240 (DET): depth near tip is not reliable. Both BOS@DET cards had Liquid within about 1c of the six-book no-vig consensus (BOS 65.0c ask vs 65.9% power / 64.9% multiplicative).** Evidence: `liquid_sports_test/reports/liquidity_2026-12-05.md; edge_engine/reports/cards/2026-12-05/`. Suggested fix: Treat T-2h to T-30m as the execution window and T-5m as unreliable, pending Sunday's 7 games. The edge engine already checks depth on each card; do not add a later checkpoint for entries.
 - **Four games now tracked into tip (ATL, DAL, DET, POR). The one pattern that holds in all four: the spread widens in the last minutes, from 0.00-0.07c at T-2h to 0.28-0.70c at T-5m. Depth near tip does not follow a pattern: ask within 1c at T-5m was $533, $2,936, $240 and $2,595, and POR went $831 (T-2h), $278 (T-30m), $2,595 (T-5m). Depth also moves within a minute near tip: of 11 snapshot pairs under 90 s apart and under 6 h to tip, 5 differ by 2x or more and 3 flip the depth gate for a $250 ticket (POR at 02:30Z: $278, then $1,423 42 s later). Further from tip, paired snapshots agree (median ratio 1.02 over 83 pairs). Both MEM@POR cards: Liquid's POR ask about 1c below the six-book consensus (60.08c vs 61.2% power / 60.5% multiplicative at T-2h), net edge +0.5c / -0.1c, NO EDGE.** Evidence: `liquid_sports_test/reports/liquidity_2026-12-05.md; edge_engine/reports/cards/2026-12-05/`. Suggested fix: The depth gate reads one book. Near tip, read it two or three times about 30 s apart and use the lowest, so a card does not pass on a momentary quote. Proposal only, not applied: it changes a gate, so it waits for Rohan. Spreads at T-5m argue against entering in the last 5 minutes.
 - **PHX@HOU, the fifth game tracked into tip, held its depth: HOU's ask within 1c of mid was $4,298 at T-6h, $5,083 at T-2h, $3,082 at T-30m and $5,686 at T-5m, the deepest T-5m book so far. The spread still widened in the last minutes, 0.03c at T-2h to 0.60c at T-5m, so five of five games show the late widening; depth near tip still has no pattern (T-5m: $533, $2,936, $240, $2,595, $5,686).** Evidence: `liquid_sports_test/reports/liquidity_2026-12-06.md`. Suggested fix: Quote tighter in the last 30 minutes, when the books are deep enough to carry it; the widening, not depth, is what raises a late taker's cost.
+- **Eight NBA games now tracked into tip, and the spread widened in the last minutes in all eight (T-2h to T-5m: UTA 0.15c to 1.11c, NYK 0.00c to 0.51c, CLE 0.18c to 0.55c today). Depth can also be one-sided: at MIL@UTA's T-30m, UTA's ask had $7,340 within 1c of mid while the MIL ask, the other side of the same book, had $99, so a $250 MIL ticket would average 43.38c against a 42.88c ask. A depth figure for one outcome does not describe the game.** Evidence: `liquid_sports_test/reports/liquidity_2026-12-06.md; edge_engine/reports/cards/2026-12-06/2026-12-06_MIL@UTA_T-30m_20261206T213024Z.md`. Suggested fix: Report depth for both outcomes of a game; incentivise makers to quote both sides in the last 30 minutes.
 
 ### Corrections
 
