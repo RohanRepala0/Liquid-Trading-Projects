@@ -1,0 +1,129 @@
+{
+ "card_version": 1,
+ "at": "T-2h",
+ "ts": "2026-12-07T22:30:10Z",
+ "event_id": "2026-12-07_CHA@TOR",
+ "market_key": "ml",
+ "market": {
+  "event": "Charlotte Hornets at Toronto Raptors",
+  "side": "away",
+  "team": "CHA",
+  "venue": "liquid",
+  "liquid_market_id": "58385",
+  "liquid_outcome": "1",
+  "tip_utc": "2026-12-08T00:30:00Z",
+  "minutes_to_tip": 120
+ },
+ "price": {
+  "ask_c": 30.202,
+  "spread_c": 0.05000000000000071,
+  "mid_c": 30.177,
+  "depth_within_1c_usd": 940.68024,
+  "ticket_usd": 250.0,
+  "avg_fill_c": 30.202,
+  "fee_c": 0.271818,
+  "book_fetched_at": "2026-12-07T22:30:07Z"
+ },
+ "no_vig": {
+  "power": 0.30057010487707214,
+  "multiplicative": 0.3111111111111111,
+  "n_books": 6,
+  "books": "betmgm,bovada,caesars,draftkings,espnbet,williamhill",
+  "benchmark_ts": "2026-12-07T22:30:09Z"
+ },
+ "benchmark_abstain": null,
+ "fair_value": "benchmark only",
+ "net_edge_c": {
+  "power": -0.41680751229278845,
+  "multiplicative": 0.637293111111109
+ },
+ "net_edge_min_c": -0.41680751229278845,
+ "other_side": {
+  "side": "home",
+  "net_edge_min_c": -1.805841470812217
+ },
+ "evidence": {
+  "signals": [],
+  "news": "not connected yet (no injury feed in the engine)"
+ },
+ "gates": [
+  {
+   "gate": "executable_price",
+   "passed": true,
+   "value": 30.202,
+   "threshold": null,
+   "note": "buy at the best ask",
+   "near_fail": false
+  },
+  {
+   "gate": "depth",
+   "passed": false,
+   "value": 0.2657651233324514,
+   "threshold": 0.25,
+   "note": "$250 vs $941 offered within 1\u00a2 of mid",
+   "near_fail": true
+  },
+  {
+   "gate": "slippage",
+   "passed": true,
+   "value": 0.0,
+   "threshold": 3.0,
+   "note": "$250 averages 30.202\u00a2",
+   "near_fail": false
+  },
+  {
+   "gate": "fees",
+   "passed": true,
+   "value": 0.271818,
+   "threshold": null,
+   "note": "assumption: 0.90% of notional, as stated by Co-Invest `help` on 2026-12-04; not yet read from an order preview",
+   "near_fail": false
+  },
+  {
+   "gate": "freshness",
+   "passed": true,
+   "value": 0.0498594,
+   "threshold": 30.0,
+   "note": "liquid book 0 min old, benchmark inputs 0 min old",
+   "near_fail": false
+  },
+  {
+   "gate": "settlement",
+   "passed": false,
+   "value": null,
+   "threshold": null,
+   "note": "postponement rule unconfirmed: Liquid stays open until its resolution deadline (2027-03-08); sportsbook moneylines usually void a game not played within a day or two",
+   "near_fail": false
+  },
+  {
+   "gate": "eligibility",
+   "passed": true,
+   "value": null,
+   "threshold": null,
+   "note": "before tip; market listed; venue allowed",
+   "near_fail": false
+  },
+  {
+   "gate": "net_edge",
+   "passed": false,
+   "value": -0.41680751229278845,
+   "threshold": 2.0,
+   "note": "fair value minus average fill minus fee, the lower of the two devig methods",
+   "near_fail": false
+  }
+ ],
+ "settlement": {
+  "counted_play": "the full game including overtime",
+  "official_source": "nba.com",
+  "scheduled_start": "2026-12-08T00:30:00+00:00",
+  "resolution_deadline": "2027-03-08T00:30:00+00:00",
+  "meta_file": "20261207T210037Z_outcomeMeta.json.gz"
+ },
+ "risks": [
+  "depth: $250 vs $941 offered within 1\u00a2 of mid",
+  "settlement: postponement rule unconfirmed: Liquid stays open until its resolution deadline (2027-03-08); sportsbook moneylines usually void a game not played within a day or two",
+  "fees: assumption: 0.90% of notional, as stated by Co-Invest `help` on 2026-12-04; not yet read from an order preview"
+ ],
+ "verdict": "NO EDGE",
+ "reason": "depth: $250 vs $941 offered within 1\u00a2 of mid; settlement: postponement rule unconfirmed: Liquid stays open until its resolution deadline (2027-03-08); sportsbook moneylines usually void a game not played within a day or two; net edge -0.42\u00a2 is below the 2\u00a2 threshold"
+}
